@@ -1,0 +1,6 @@
+node_modules
+dist
+dist-standalone
+.env
+# Оқулық беттерінің суреттері (авторлық құқық) — жергілікті түрде қосылады
+public/pages/*.jpg

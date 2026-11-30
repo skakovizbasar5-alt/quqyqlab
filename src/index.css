@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+/*
+  VOICE: ресми, сенімді, мұғалімге жылы — сот залы емес, жақсы әдістемелік кабинет.
+  IDEA: «құқық кітапханасы» — қою көк мұқаба, алтын жиек, ақ парақтар.
+  PICTURE: таразы белгісі мен алтын сызықты баннер; бөлімдердің өзі — жұмыс құралы.
+  COLOUR/TYPE: navy #0b2545 + white + gold #c8a046; PT Serif тақырыптар, Inter мәтін (кирилл + қазақ әріптері).
+  LAYOUT: сол жақта тұрақты sidebar, оң жақта бөлім; 900px-тан төмен — жылжымалы мәзір.
+*/
+
+@theme {
+  --font-sans: 'Inter', 'Noto Sans', 'Segoe UI', system-ui, Arial, sans-serif;
+  --font-serif: 'PT Serif', 'Noto Serif', Georgia, 'Times New Roman', serif;
+  --color-navy-950: #06162c;
+  --color-navy-900: #0b2545;
+  --color-navy-800: #13315c;
+  --color-navy-700: #1d4278;
+  --color-navy-600: #2a5697;
+  --color-navy-100: #e3eaf5;
+  --color-navy-50: #f2f5fb;
+  --color-gold-600: #a9822a;
+  --color-gold-500: #c8a046;
+  --color-gold-400: #dcbb6a;
+  --color-gold-100: #f7eed8;
+  --color-gold-50: #fcf8ee;
+  --color-paper: #f5f6f9;
+  --shadow-card: 0 1px 2px rgb(11 37 69 / 0.06), 0 6px 20px -8px rgb(11 37 69 / 0.18);
+  --animate-fade-up: fade-up 0.35s ease-out both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-paper text-slate-800 font-sans antialiased;
+    font-size: 15px;
+  }
+  h1, h2, h3 { @apply font-serif text-navy-900; text-wrap: balance; }
+  button, [role='button'] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-gold-500); outline-offset: 2px; }
+  input, select, textarea { font-size: 16px; }
+  @media (min-width: 768px) { input, select, textarea { font-size: 14px; } }
+}
+
+@utility card {
+  @apply bg-white rounded-2xl border border-slate-200/80 shadow-card;
+}
+@utility input {
+  @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-800 placeholder:text-slate-400
+      focus:border-navy-600 focus:ring-2 focus:ring-navy-100 outline-none transition;
+}
+@utility label {
+  @apply block text-[13px] font-medium text-slate-600 mb-1;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition
+      disabled:opacity-50 min-h-[40px] whitespace-nowrap;
+}
+@utility btn-primary {
+  @apply btn bg-navy-900 text-white hover:bg-navy-800 active:bg-navy-950;
+}
+@utility btn-gold {
+  @apply btn bg-gold-500 text-navy-950 hover:bg-gold-400;
+}
+@utility btn-ghost {
+  @apply btn bg-white text-navy-900 border border-slate-300 hover:border-navy-600 hover:bg-navy-50;
+}
+@utility btn-soft {
+  @apply btn bg-navy-50 text-navy-800 hover:bg-navy-100;
+}
+@utility btn-danger {
+  @apply btn bg-white text-red-700 border border-red-200 hover:bg-red-50;
+}
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium;
+}
+@utility tag-book {
+  @apply chip bg-navy-100 text-navy-800;
+}
+@utility tag-extra {
+  @apply chip bg-gold-100 text-gold-600;
+}
+@utility prose-doc {
+  & p { @apply mb-2 leading-relaxed; }
+}
+
+@media print {
+  aside, header, [data-noprint='true'] { display: none !important; }
+  main { padding: 0 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+

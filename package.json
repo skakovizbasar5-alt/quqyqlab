@@ -1,0 +1,32 @@
+{
+  "name": "quqyqlab-teacher",
+  "private": true,
+  "version": "1.0.0",
+  "description": "QŪQYQLAB TEACHER — «Құқық негіздері» 9-сынып мұғаліміне арналған цифрлық әдістемелік платформа",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "node server.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "npm run build && node server.mjs",
+    "build:standalone": "node scripts/build-standalone.mjs"
+  },
+  "dependencies": {
+    "docx": "^9.5.0",
+    "html-to-image": "^1.11.13",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-icons": "^5.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.0",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.0"
+  }
+}
