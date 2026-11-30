@@ -5,7 +5,7 @@ import { Toaster } from './components/ui';
 import Dashboard from './components/Dashboard';
 import TextbookNavigator from './components/TextbookNavigator';
 import LessonConstructor from './components/LessonConstructor';
-import TaskLab from './components/TaskLab';
+import TaskBuilder from './components/TaskBuilder';
 import AIMethodist from './components/AIMethodist';
 import SavedMaterials from './components/SavedMaterials';
 import TestBank from './components/TestBank';
@@ -45,7 +45,7 @@ export default function App() {
     dashboard: <Dashboard />,
     textbook: <TextbookNavigator />,
     lesson: <LessonConstructor />,
-    tasks: <TaskLab />,
+    tasks: <TaskBuilder />,
     tests: <TestBank />,
     ai: <AIMethodist />,
     saved: <SavedMaterials />,

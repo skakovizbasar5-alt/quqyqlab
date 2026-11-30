@@ -54,7 +54,9 @@ quqyqlab-teacher/
    │  ├─ kmzhEngine.ts         # ҚМЖ: 9 кезең (45 мин), Дағды/Құндылық, ЕБҚҚ, жұмыс парақтары
    │  ├─ textbook.ts           # 7 тарау, 28 параграф: беттер, мақсаттар, тірек сөздер, анықтамалар
    │  ├─ methods.ts            # әдіс-тәсілдер, құндылықтар, бағалау/рефлексия түрлері
-   │  └─ taskEngine.ts         # 15 тапсырма түрінің генераторы
+   │  ├─ academy.ts            # Ы. Алтынсарин академиясының ұсынымдары (2025): әдістер, бет нөмірлері
+   │  ├─ academySamples.json   # ұсынымдағы 65 дайын үлгі (кейс, кесте, бос орын, сәйкестендіру), §-ке сәйкестендірілген
+   │  └─ taskBuilder.ts        # «Оқулық негізінде тапсырма құрастыру»: 12 түр × 9 бөлім
    ├─ lib/
    │  ├─ storage.ts            # LocalStorage, материалдар қоймасы
    │  ├─ kmzhDocx.ts           # ҚМЖ-ны бекітілген Word форматында құрастыру
@@ -62,7 +64,7 @@ quqyqlab-teacher/
    │  └─ platform.ts           # файл жүктеу, көшіру, AI сұрауы
    └─ components/
       ├─ Sidebar.tsx  Header.tsx  Dashboard.tsx  ui.tsx
-      ├─ TextbookNavigator.tsx  LessonConstructor.tsx  TaskLab.tsx
+      ├─ TextbookNavigator.tsx  LessonConstructor.tsx  TaskBuilder.tsx
       ├─ TestBank.tsx  AIMethodist.tsx  SavedMaterials.tsx
 ```
 

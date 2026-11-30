@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { FiBookmark, FiChevronDown, FiChevronLeft, FiChevronRight, FiCopy, FiSearch, FiX } from 'react-icons/fi';
-import { LuBookOpen, LuBot, LuFlaskConical, LuNotebookPen } from 'react-icons/lu';
+import { LuBookOpen, LuBot, LuClipboardList, LuNotebookPen } from 'react-icons/lu';
 import { BOOK, CHAPTERS, EXTRA_SECTIONS, TOPICS, Topic, chapterOf, topicById, topicsOf } from '../data/textbook';
 import { readLS, useStored, writeLS } from '../lib/storage';
 import { copyText, toast } from '../lib/platform';
@@ -114,7 +114,7 @@ function TopicPage({ topic, onNav }: { topic: Topic; onNav: (id: string) => void
             </button>
             <button className="btn-ghost" onClick={copyAll}><FiCopy /> Көшіру</button>
             <button className="btn-soft" onClick={() => send('lesson')}><LuNotebookPen /> Сабақ жоспары</button>
-            <button className="btn-soft" onClick={() => send('tasks')}><LuFlaskConical /> Тапсырма</button>
+            <button className="btn-soft" onClick={() => send('tasks')}><LuClipboardList /> Тапсырма</button>
             <button className="btn-soft" onClick={() => send('ai')}><LuBot /> AI әдіскер</button>
           </div>
         </div>
