@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { FiArrowDown, FiArrowUp, FiCopy, FiEye, FiFilePlus, FiPlus, FiPrinter, FiRefreshCw, FiSave, FiTrash2 } from 'react-icons/fi';
 import { LuNotebookPen } from 'react-icons/lu';
 import { TOPICS, chapterOf, topicById } from '../data/textbook';
-import { REFLECTION_TYPES, VALUES } from '../data/methods';
+import { REFLECTION_TYPES, VALUE_GROUPS } from '../data/methods';
 import { KExtras, KStage, TASK_KINDS, WSBlock, buildExtras, buildStages, suggestGoals, valueLine } from '../data/kmzhEngine';
 import { consumeOpen, readLS, uid, useMaterials, useStored, writeLS } from '../lib/storage';
 import { copyText, printPage, toast } from '../lib/platform';
@@ -17,11 +17,13 @@ export interface LessonPlan {
   stages: KStage[]; extras: KExtras;
 }
 
-const DEFAULT_VALUES = ['Адал азамат', 'Әділдік және жауапкершілік'];
+const DEFAULT_VALUES = ['Адал азамат', 'Әділдік', 'Жауапкершілік'];
+/** Бұрынғы жұп атауларын («Әділдік және жауапкершілік») жеке құндылықтарға ауыстыру */
+const splitValues = (vs: string[]) => [...new Set(vs.flatMap((v) => VALUE_GROUPS.find((g) => g.pair.toLowerCase() === v.toLowerCase())?.values ?? [v]))];
 
 function newPlan(topicId: string, prev?: Partial<LessonPlan>): LessonPlan {
   const t = topicById(topicId) ?? TOPICS[0];
-  const values = prev?.values?.length ? prev.values : DEFAULT_VALUES;
+  const values = prev?.values?.length ? splitValues(prev.values) : DEFAULT_VALUES;
   const reflectionType = prev?.reflectionType ?? REFLECTION_TYPES[0];
   return {
     v: 2, mektep: prev?.mektep ?? '', pedagog: prev?.pedagog ?? '', kuni: new Date().toLocaleDateString('kk-KZ'), synyp: prev?.synyp ?? '9',
@@ -66,6 +68,9 @@ export default function LessonConstructor() {
   const ref = useRef<HTMLDivElement>(null);
   const topic = topicById(plan.topicId) ?? TOPICS[0];
 
+  useEffect(() => {
+    if (plan.values.some((v) => VALUE_GROUPS.some((g) => g.pair.toLowerCase() === v.toLowerCase()))) setPlan((p) => ({ ...p, values: splitValues(p.values) }));
+  }, [plan.values, setPlan]);
   useEffect(() => {
     const m = consumeOpen('lesson');
     if (m) {
@@ -138,14 +143,27 @@ export default function LessonConstructor() {
           <Field label="Сабақтың мақсаты" hint="Өлшенетін етістіктер: анықтау, сипаттау, салыстыру, баға беру. Әр мақсат жеке жолда, нүктелі үтірмен.">
             <textarea className="input min-h-[110px]" value={plan.sabaqMaqsaty} onChange={(e) => up('sabaqMaqsaty', e.target.value)} />
           </Field>
-          <Field label="Құндылықтар (әр тапсырмадағы «Құндылық:» жолына)">
-            <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 p-2">
-              {VALUES.map((v) => {
-                const on = plan.values.includes(v);
-                return <button key={v} onClick={() => setValues(on ? plan.values.filter((x) => x !== v) : [...plan.values, v])} className={`chip ${on ? 'bg-navy-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>{v}</button>;
-              })}
+          <div>
+            <span className="label">«Адал азамат» құндылықтары (әр тапсырмадағы «Құндылық:» жолына)</span>
+            <div className="space-y-2 rounded-xl border border-slate-200 p-2.5">
+              {(() => {
+                const chip = (v: string) => {
+                  const on = plan.values.includes(v);
+                  return <button key={v} type="button" onClick={() => setValues(on ? plan.values.filter((x) => x !== v) : [...plan.values, v])} className={`chip ${on ? 'bg-navy-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>{on ? '✓ ' : ''}{v}</button>;
+                };
+                return <>
+                  <div className="flex flex-wrap gap-1.5">{chip('Адал азамат')}</div>
+                  {VALUE_GROUPS.map((g) => (
+                    <div key={g.pair} className="flex flex-wrap items-center gap-1.5">
+                      <span className="w-full text-[11px] font-semibold uppercase tracking-wide text-slate-400">{g.pair}</span>
+                      {g.values.map(chip)}
+                    </div>
+                  ))}
+                </>;
+              })()}
+              <p className="text-xs text-slate-500">Таңдалғаны: {plan.values.length ? plan.values.join(', ') : '—'}. Әр құндылық тапсырмаға жекелей байланыстырылады.</p>
             </div>
-          </Field>
+          </div>
           <Field label="Рефлексия түрі"><Select value={plan.reflectionType} onChange={setReflection} options={REFLECTION_TYPES} /></Field>
           <details className="rounded-xl bg-navy-50 p-3">
             <summary className="cursor-pointer text-sm font-semibold text-navy-800">Білім беру ұйымы, педагог, күні</summary>
