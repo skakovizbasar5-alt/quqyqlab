@@ -1,3 +1,4 @@
+import { AUTHOR } from '../data/author';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { FiArrowDown, FiArrowUp, FiCopy, FiEye, FiFilePlus, FiPlus, FiPrinter, FiRefreshCw, FiSave, FiTrash2 } from 'react-icons/fi';
 import { LuNotebookPen } from 'react-icons/lu';
@@ -26,7 +27,7 @@ function newPlan(topicId: string, prev?: Partial<LessonPlan>): LessonPlan {
   const values = prev?.values?.length ? splitValues(prev.values) : DEFAULT_VALUES;
   const reflectionType = prev?.reflectionType ?? REFLECTION_TYPES[0];
   return {
-    v: 2, mektep: prev?.mektep ?? '', pedagog: prev?.pedagog ?? '', kuni: new Date().toLocaleDateString('kk-KZ'), synyp: prev?.synyp ?? '9',
+    v: 2, mektep: prev?.mektep || AUTHOR.school, pedagog: prev?.pedagog || AUTHOR.name, kuni: new Date().toLocaleDateString('kk-KZ'), synyp: prev?.synyp ?? '9',
     topicId: t.id, oquMaqsattary: '', sabaqMaqsaty: suggestGoals(t).join('\n'), values, reflectionType,
     stages: buildStages(t, values, reflectionType), extras: buildExtras(t),
   };

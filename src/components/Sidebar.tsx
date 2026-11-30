@@ -1,6 +1,7 @@
 import { LuScale } from 'react-icons/lu';
 import { NAV, RouteId, go } from '../nav';
 import { BOOK } from '../data/textbook';
+import { AUTHOR } from '../data/author';
 
 export function Logo({ light = true }: { light?: boolean }) {
   return (
@@ -49,7 +50,10 @@ export default function Sidebar({ route, open, onClose }: { route: RouteId; open
           </ul>
         </nav>
         <div className="m-3 rounded-xl border border-gold-500/30 bg-white/5 p-3 text-xs leading-relaxed text-navy-100/80">
-          <div className="font-semibold text-gold-400">Негізгі оқулық</div>
+          <div className="font-semibold text-gold-400">Авторы</div>
+          <div className="text-white">{AUTHOR.name}</div>
+          <div>{AUTHOR.school}, {AUTHOR.role}</div>
+          <div className="mt-2 font-semibold text-gold-400">Негізгі оқулық</div>
           {BOOK.authors}. «{BOOK.title}», {BOOK.grade}-сынып. {BOOK.publisher}.
         </div>
       </aside>
