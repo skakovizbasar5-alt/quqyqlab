@@ -1,4 +1,3 @@
-import { AUTHOR } from '../data/author';
 import { FiArrowRight, FiClock, FiPlus } from 'react-icons/fi';
 import { LuBookOpen, LuListChecks, LuPlay, LuScale } from 'react-icons/lu';
 import { NAV, go } from '../nav';
@@ -35,8 +34,7 @@ export default function Dashboard() {
         <div className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600" />
         <div className="relative max-w-2xl">
           <div className="flex items-center gap-2 text-sm font-semibold tracking-[0.18em] text-gold-400"><LuScale /> Quqyq.AI</div>
-          <div className="mt-1 text-xs text-navy-100/70">Авторы: {AUTHOR.name}, {AUTHOR.school}</div>
-          <h1 className="mt-3 text-3xl font-bold !text-white md:text-[44px] md:leading-[1.05]">Қош келдіңіз, {AUTHOR.short}!</h1>
+          <h1 className="mt-3 text-3xl font-bold !text-white md:text-[44px] md:leading-[1.05]">Қош келдіңіз, мұғалім!</h1>
           <p className="mt-3 text-[16px] text-navy-100/90">{greet}! «Құқық негіздері» 9-сынып оқулығына негізделген әдістемелік кабинетіңіз дайын: тақырыпты табыңыз, сабақты жинаңыз, тапсырма мен ҰБТ тестін дайындаңыз.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {quick.map((q) => (
