@@ -15,7 +15,7 @@ export default function Dashboard() {
 
   const quick = [
     { label: 'Жаңа сабақ жоспары', icon: <FiPlus />, act: () => { writeLS('lesson-new', true); go('lesson'); } },
-    { label: 'Тапсырма дайындау', icon: <FiPlus />, act: () => go('tasks') },
+    { label: 'Кейс құрастыру', icon: <FiPlus />, act: () => go('tasks') },
     { label: 'ҰБТ тест құрастыру', icon: <LuListChecks />, act: () => { writeLS('ubt-tab', 'build'); go('tests'); } },
     { label: 'Экранда тест', icon: <LuPlay />, act: () => { writeLS('ubt-tab', 'run'); go('tests'); } },
     { label: 'Оқулықты ашу', icon: <LuBookOpen />, act: () => go('textbook') },

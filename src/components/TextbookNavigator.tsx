@@ -114,7 +114,7 @@ function TopicPage({ topic, onNav }: { topic: Topic; onNav: (id: string) => void
             </button>
             <button className="btn-ghost" onClick={copyAll}><FiCopy /> Көшіру</button>
             <button className="btn-soft" onClick={() => send('lesson')}><LuNotebookPen /> Сабақ жоспары</button>
-            <button className="btn-soft" onClick={() => send('tasks')}><LuClipboardList /> Тапсырма</button>
+            <button className="btn-soft" onClick={() => send('tasks')}><LuClipboardList /> Кейс</button>
             <button className="btn-soft" onClick={() => send('ai')}><LuBot /> AI әдіскер</button>
           </div>
         </div>

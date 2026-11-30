@@ -70,10 +70,10 @@ export default function TaskBuilder() {
     setTimeout(() => document.getElementById('task-' + t.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   };
   const patch = (id: string, p: Partial<BuiltTask>) => setD((s) => ({ ...s, tasks: s.tasks.map((t) => (t.id === id ? { ...t, ...p } : t)) }));
-  const title = `Тапсырмалар: §${topic.num}. ${topic.title}`;
+  const title = `Құқықтық кейстер: §${topic.num}. ${topic.title}`;
 
   const blocks = (teacher: boolean): DocBlock[] => [
-    { kind: 'title', text: `«${topic.title}» (§${topic.num}) — оқулық негізінде тапсырмалар` },
+    { kind: 'title', text: `«${topic.title}» (§${topic.num}) — құқықтық кейстер` },
     { kind: 'p', text: teacher ? `Құқық негіздері, 9-сынып. Мұғалім нұсқасы. Әдістемелік негіз: ${REC.short} (2025).` : 'Құқық негіздері, 9-сынып. Аты-жөні: ______________________  Күні: ________', italic: true },
     ...d.tasks.flatMap((t, i): DocBlock[] => [
       ...(i > 0 ? [{ kind: 'pagebreak' } as DocBlock] : []),
@@ -100,7 +100,7 @@ export default function TaskBuilder() {
 
   return (
     <div>
-      <PageHeader icon={<LuClipboardList />} title="Оқулық негізінде тапсырма құрастыру"
+      <PageHeader icon={<LuClipboardList />} title="Құқықтық кейстер зертханасы"
         subtitle={`Құқықтық мазмұн — оқулықтан, әдіс пен құрылым — ${REC.short} (2025). Дайын үлгі болса, ол оқулыққа бейімделіп қолданылады; болмаса, тапсырма оқулық негізінде ұсынымдағы әдіспен құрастырылады.`}
         actions={d.tasks.length > 0 && <>
           <button className="btn-ghost" onClick={() => copyText(d.tasks.map((t, i) => taskPlain(t, i, true)).join('\n\n———\n\n'))}><FiCopy /> Көшіру</button>
@@ -216,7 +216,7 @@ export default function TaskBuilder() {
       <div className="pointer-events-none fixed -left-[9999px] top-0" aria-hidden>
         {[true, false].map((teacher) => (
           <div key={String(teacher)} ref={teacher ? teacherRef : studentRef} className="w-[794px] bg-white p-10 text-[13px] leading-snug text-black" style={{ fontFamily: 'Times New Roman, serif' }}>
-            <h2 className="!font-serif text-xl font-bold !text-black">«{topic.title}» (§{topic.num}) — оқулық негізінде тапсырмалар</h2>
+            <h2 className="!font-serif text-xl font-bold !text-black">«{topic.title}» (§{topic.num}) — құқықтық кейстер</h2>
             <p className="mb-4 italic">{teacher ? `Құқық негіздері, 9-сынып. Мұғалім нұсқасы. Әдістемелік негіз: ${REC.short} (2025).` : 'Құқық негіздері, 9-сынып. Аты-жөні: ______________________ Күні: ________'}</p>
             {d.tasks.map((t, i) => (
               <div key={t.id} className="mb-6">
