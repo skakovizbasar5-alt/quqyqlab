@@ -1,7 +1,11 @@
+# Quqyq.AI — құқық пәні мұғаліміне арналған цифрлық зертхана
+
+```bash
 git clone https://github.com/skakovizbasar5-alt/quqyqlab
 cd quqyqlab
 npm install
-npm run dev # QŪQYQLAB TEACHER
+npm run dev
+```
 
 «Құқық негіздері» пәні (9-сынып) мұғаліміне арналған цифрлық әдістемелік платформа.
 Негізгі оқулық: А. С. Ибраева, С. Б. Гончаров. «Құқық негіздері». 9-сынып. Алматы: «Мектеп», 2019.

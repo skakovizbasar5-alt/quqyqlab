@@ -38,7 +38,7 @@ export default function Header({ route, onMenu }: { route: RouteId; onMenu: () =
     <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur md:px-6">
       <button className="grid h-10 w-10 place-items-center rounded-xl border border-slate-300 lg:hidden" onClick={onMenu} aria-label="Мәзірді ашу"><FiMenu /></button>
       <div className="hidden min-w-0 sm:block">
-        <div className="text-xs text-slate-500">QŪQYQLAB TEACHER</div>
+        <div className="text-xs text-slate-500">Quqyq.AI</div>
         <div className="truncate font-semibold text-navy-900">{current.label}</div>
       </div>
       <div ref={box} className="relative ml-auto w-full max-w-md">

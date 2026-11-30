@@ -1,4 +1,4 @@
-// QŪQYQLAB TEACHER — шағын сервер:
+// Quqyq.AI — шағын сервер:
 //  1) /api/ai — AI әдіскерге арналған прокси (API кілті тек осы серверде, ENV арқылы);
 //  2) өндірістік режимде dist/ қалтасын таратады.
 // Іске қосу: npm run server   (алдын ала .env файлына ANTHROPIC_API_KEY жазыңыз)
@@ -62,4 +62,4 @@ const server = http.createServer(async (req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 
-server.listen(PORT, () => console.log(`QŪQYQLAB сервері: http://localhost:${PORT}  (AI: ${KEY ? 'қосулы, ' + MODEL : 'кілт жоқ'})`));
+server.listen(PORT, () => console.log(`Quqyq.AI сервері: http://localhost:${PORT}  (AI: ${KEY ? 'қосулы, ' + MODEL : 'кілт жоқ'})`));

@@ -19,13 +19,13 @@ export default function SavedMaterials() {
   const backup = () => {
     const keys = ['materials', 'favorites', 'topic-notes', 'ubt-bank', 'ubt-results'];
     const data = Object.fromEntries(keys.map((k) => [k, readLS(k, null)]));
-    saveFile(`quqyqlab-backup-${new Date().toISOString().slice(0, 10)}.json`, new Blob([JSON.stringify({ app: 'QUQYQLAB TEACHER', version: 1, data }, null, 2)], { type: 'application/json' }));
+    saveFile(`quqyq-ai-backup-${new Date().toISOString().slice(0, 10)}.json`, new Blob([JSON.stringify({ app: 'Quqyq.AI', version: 1, data }, null, 2)], { type: 'application/json' }));
   };
   const restore = async (f?: File) => {
     if (!f) return;
     try {
       const j = JSON.parse(await f.text());
-      if (j.app !== 'QUQYQLAB TEACHER' || !j.data) throw new Error('Файл форматы сәйкес емес');
+      if (!['Quqyq.AI', 'QUQYQLAB TEACHER'].includes(j.app) || !j.data) throw new Error('Файл форматы сәйкес емес');
       const incoming: Material[] = j.data.materials ?? [];
       setItems([...incoming, ...items.filter((m) => !incoming.some((x) => x.id === m.id))]);
       for (const k of ['favorites', 'topic-notes', 'ubt-bank', 'ubt-results']) if (j.data[k] != null) writeLS(k, j.data[k]);

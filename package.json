@@ -2,7 +2,7 @@
   "name": "quqyqlab-teacher",
   "private": true,
   "version": "1.0.0",
-  "description": "QŪQYQLAB TEACHER — «Құқық негіздері» 9-сынып мұғаліміне арналған цифрлық әдістемелік платформа",
+  "description": "Quqyq.AI — «Құқық негіздері» 9-сынып мұғаліміне арналған цифрлық әдістемелік платформа",
   "type": "module",
   "scripts": {
     "dev": "vite",

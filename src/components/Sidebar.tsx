@@ -9,8 +9,8 @@ export function Logo({ light = true }: { light?: boolean }) {
         <LuScale className="text-[22px]" />
       </div>
       <div className="leading-none">
-        <div className={`font-serif text-[17px] font-bold tracking-wide ${light ? 'text-white' : 'text-navy-900'}`}>QŪQYQLAB</div>
-        <div className="mt-1 text-[10.5px] font-semibold tracking-[0.2em] text-gold-400">TEACHER</div>
+        <div className={`font-serif text-[17px] font-bold tracking-wide ${light ? 'text-white' : 'text-navy-900'}`}>Quqyq.AI</div>
+        <div className="mt-1 text-[10.5px] font-semibold tracking-[0.2em] text-gold-400">МҰҒАЛІМГЕ</div>
       </div>
     </div>
   );
